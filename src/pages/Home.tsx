@@ -1,16 +1,20 @@
 import { useEffect, useState } from 'react';
-import { Navigation } from '@/components/Navigation';
-import { HeroCarousel } from '@/components/HeroCarousel';
+import { motion, useScroll, useSpring } from 'framer-motion';
 
-import { FeaturesSection } from '@/components/FeaturesSection';
+import Hero from '@/components/sections/Hero';
+import Services from '@/components/sections/Services';
+import About from '@/components/sections/About';
+import Testimonials from '@/components/sections/Testimonials';
+import CallToAction from '@/components/sections/CallToAction';
+import { AnimatedBackground } from '@/components/AnimatedBackground';
+import { BookMeetingPopup } from '@/components/BookMeetingPopup';
+import { InvestmentProducts } from '@/components/InvestmentProducts';
+import { ImageBackgroundSection } from '@/components/ImageBackgroundSection';
 import { AboutSection } from '@/components/AboutSection';
+import { FeaturesSection } from '@/components/FeaturesSection';
 import { WhyChooseUs } from '@/components/WhyChooseUs';
 import { HowItWorks } from '@/components/HowItWorks';
 import { Footer } from '@/components/Footer';
-import { InvestmentProducts } from '@/components/InvestmentProducts';
-import { AnimatedBackground } from '@/components/AnimatedBackground';
-import { ImageBackgroundSection } from '@/components/ImageBackgroundSection';
-import { BookMeetingPopup } from '@/components/BookMeetingPopup';
 
 const Home = () => {
   const [showPopup, setShowPopup] = useState(false);
@@ -94,38 +98,80 @@ const Home = () => {
     };
   }, []);
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
+
+  // Add smooth scrolling for anchor links
+  useEffect(() => {
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = e.target as HTMLAnchorElement;
+      if (target.matches('a[href^="#"]')) {
+        e.preventDefault();
+        const id = target.getAttribute('href');
+        if (!id) return;
+        
+        const element = document.querySelector(id);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+          // Update URL without page reload
+          window.history.pushState({}, '', id);
+        }
+      }
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+    return () => document.removeEventListener('click', handleAnchorClick);
+  }, []);
+
   return (
     <AnimatedBackground>
       <BookMeetingPopup open={showPopup} onClose={() => setShowPopup(false)} />
-      <div className="min-h-screen flex flex-col">
-        <Navigation onOpenPopup={() => setShowPopup(true)} />
-        <main className="flex-grow bg-background overflow-x-hidden">
-          <section id="hero">
-            <HeroCarousel onOpenPopup={() => setShowPopup(true)} />
-          </section>
-          <section id="products">
-            <InvestmentProducts onOpenPopup={() => setShowPopup(true)} />
-          </section>
-          <section id="about">
-            <ImageBackgroundSection className="py-20">
-              <div className="container mx-auto px-4">
-                <AboutSection />
-              </div>
-            </ImageBackgroundSection>
-          </section>
-          <section id="analytics">
-            <FeaturesSection />
-          </section>
-          <section id="how-it-works">
-            <WhyChooseUs onOpenPopup={() => setShowPopup(true)} />
-            <HowItWorks onOpenPopup={() => setShowPopup(true)} />
-          </section>
+      <div className="relative">
+        {/* Progress bar */}
+        <motion.div 
+          className="fixed top-0 left-0 right-0 h-1 bg-primary z-50 origin-left"
+          style={{ scaleX }}
+        />
 
-        </main>
-        <Footer />
+        <div className="min-h-screen flex flex-col">
+          <main className="flex-grow bg-background overflow-x-hidden">
+            <section id="hero">
+              <Hero onOpenPopup={() => setShowPopup(true)} />
+            </section>
+            <section id="products">
+              <InvestmentProducts onOpenPopup={() => setShowPopup(true)} />
+            </section>
+            <section id="about">
+              <ImageBackgroundSection className="py-20">
+                <div className="container mx-auto px-4">
+                  <AboutSection />
+                </div>
+              </ImageBackgroundSection>
+            </section>
+            <section id="analytics">
+              <FeaturesSection />
+            </section>
+            <section id="how-it-works">
+              <WhyChooseUs onOpenPopup={() => setShowPopup(true)} />
+              <HowItWorks onOpenPopup={() => setShowPopup(true)} />
+            </section>
+            <section id="new-sections">
+              <Hero />
+              <Services />
+              <About />
+              <Testimonials />
+              <CallToAction />
+            </section>
+          </main>
+          <Footer />
+        </div>
       </div>
     </AnimatedBackground>
   );
 };
 
-export default Home; 
+export default Home;

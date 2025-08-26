@@ -1,9 +1,8 @@
 import { useEffect } from 'react';
-import { Navigation } from '@/components/Navigation';
-import { Footer } from '@/components/Footer';
 import { AnimatedBackground } from '@/components/AnimatedBackground';
 import { FeaturesSection } from '@/components/FeaturesSection';
 import { InvestmentProducts } from '@/components/InvestmentProducts';
+import MainLayout from '@/components/layout/MainLayout';
 
 const Services = () => {
   useEffect(() => {
@@ -39,9 +38,8 @@ const Services = () => {
   }, []);
 
   return (
-    <AnimatedBackground>
-      <div className="min-h-screen flex flex-col">
-        <Navigation />
+    <MainLayout>
+      <AnimatedBackground>
         <main className="flex-grow bg-background overflow-x-hidden">
           {/* Hero Section for Services Page */}
           <section className="relative py-20 bg-gradient-to-br from-green-900 via-green-800 to-emerald-900">
@@ -58,10 +56,9 @@ const Services = () => {
           <InvestmentProducts />
           <FeaturesSection />
         </main>
-        <Footer />
-      </div>
-    </AnimatedBackground>
+      </AnimatedBackground>
+    </MainLayout>
   );
 };
 
-export default Services; 
+export default Services;

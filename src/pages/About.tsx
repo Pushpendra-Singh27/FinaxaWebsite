@@ -1,10 +1,9 @@
 import { useEffect } from 'react';
-import { Navigation } from '@/components/Navigation';
-import { Footer } from '@/components/Footer';
+
 import { AnimatedBackground } from '@/components/AnimatedBackground';
 import { AboutSection } from '@/components/AboutSection';
 import { WhyChooseUs } from '@/components/WhyChooseUs';
-
+import MainLayout from '@/components/layout/MainLayout';
 
 const About = () => {
   useEffect(() => {
@@ -40,9 +39,8 @@ const About = () => {
   }, []);
 
   return (
-    <AnimatedBackground>
-      <div className="min-h-screen flex flex-col">
-        <Navigation />
+    <MainLayout>
+      <AnimatedBackground>
         <main className="flex-grow bg-background overflow-x-hidden">
           {/* Hero Section for About Page */}
           <section className="relative py-20 bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900">
@@ -60,9 +58,8 @@ const About = () => {
           <WhyChooseUs />
 
         </main>
-        <Footer />
-      </div>
-    </AnimatedBackground>
+      </AnimatedBackground>
+    </MainLayout>
   );
 };
 
